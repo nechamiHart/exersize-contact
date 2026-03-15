@@ -1,7 +1,9 @@
-const contact_list=[ ];
 
-
+import{addcontact,render} from "./save-details.js"
 const el= {
+
+    concat:document.querySelector('#contact_list_container'),
+
     form: document.querySelector('form'),
     nameInput: document.querySelector('#name'),
     phonInput: document.querySelector('#phon'),
@@ -23,24 +25,12 @@ el.form.addEventListener('submit',(ev) => {
 
         const { name , phon } = ContactDetails.elements;
         console.log (name.value,phon.value);
-
-        const newContact={
-            name:name.value,
-            phon:phon.value
-        }
-
-        contact_list.push(newContact);
+        addcontact(name.value,phon.value);
 
         name.value=' ';
         phon.value=' ';
 
-
-
-
-
-
-        
-
+        el.concat.append(render())
 
 })
     

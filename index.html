@@ -4,18 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>contacts</title>
-    <Script src="script\add-contacts.js" defer></Script>
+    <Script type="module" src="script\add-contacts.js" ></Script>
+    <Script type="module" src="script\save-details.js" ></Script>
+
 </head>
 <body dir="rtl">
     <h1>הוספת איש קשר</h1>
     <form action="">
         <label for="name">שם:</label>
-        <input type="text" id="name" name="name" placeholder="" required>
+        <input type="text" id="name" name="name" required>
         <label for="phon"> טלפון:</label>
-        <input type="text" id="phon" placeholder="" required>
+        <input type="text" id="phon" required>
         <button>הוסף</button>
        </form>
-       <div id="contact_list"></div>
+       <div id="contact_list_container"></div>
     
 </body>
 </html>
