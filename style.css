@@ -1,0 +1,76 @@
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: #f0f2f5; /* אפור בהיר ונעים */
+    color: #34495e;
+    direction: rtl;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+/* כרטיס תוכן מרכזי */
+.container {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    max-width: 600px; /* הגבלת רוחב הכללי */
+    border-top: 5px solid #2980b9; /* פס צבע עליון למראה יוקרתי */
+}
+
+h2 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* עיצוב תיבות הקלט - קטנות יותר ולא על כל השורה */
+input[type="text"], 
+input[type="email"], 
+input[type="password"],
+select {
+    display: block;
+    width: 60%; /* תופס רק 60% מהרוחב */
+    min-width: 200px; /* מבטיח שלא יהיה קטן מדי במסכים צרים */
+    padding: 10px 15px;
+    margin: 10px 0 20px 0;
+    border: 1px solid #dcdde1;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* אפקט פוקוס בתיבות הקלט */
+input:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+}
+
+/* כפתור מעוצב */
+button {
+    background-color: #2980b9;
+    color: white;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #1c5982;
+}
+
+/* תגיות טקסט (Label) */
+label {
+    font-weight: bold;
+    font-size: 14px;
+    color: #2c3e50;
+    display: block;
+}

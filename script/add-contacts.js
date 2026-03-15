@@ -1,7 +1,6 @@
 
 import{addcontact,render} from "./save-details.js"
 const el= {
-
     concat:document.querySelector('#contact_list_container'),
 
     form: document.querySelector('form'),
@@ -16,10 +15,6 @@ el.phonInput.addEventListener('keydown',(ev) => {
          ev.preventDefault();
          }
 }) 
-
-
-
-
 el.form.addEventListener('submit',(ev) => {
 
         ev.preventDefault();

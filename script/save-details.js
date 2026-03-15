@@ -14,7 +14,6 @@ export const addcontact=(name,phon) => {
         }
     contact_list.push(newContact);
 }
-
  
 export const render=() => {
     const Allcontact = document.createElement('div')
