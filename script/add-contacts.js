@@ -17,6 +17,9 @@ el.phonInput.addEventListener('keydown',(ev) => {
          }
 }) 
 
+
+
+
 el.form.addEventListener('submit',(ev) => {
 
         ev.preventDefault();
@@ -27,12 +30,15 @@ el.form.addEventListener('submit',(ev) => {
         console.log (name.value,phon.value);
         addcontact(name.value,phon.value);
 
-        name.value=' ';
-        phon.value=' ';
+        name.value='';
+        phon.value='';
 
-        el.concat.append(render())
+    const container = document.querySelector('#contact_list_container');
+    container.innerHTML = ''; 
+    container.append(render()); 
+});
 
-})
+
     
     
 

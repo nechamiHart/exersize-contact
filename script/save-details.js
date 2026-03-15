@@ -9,12 +9,13 @@ export const addcontact=(name,phon) => {
     const newContact={
             name:name,
             phon:phon,
-            id: Date.now()
+            id: Date.now(),
+            category:"🏠"
         }
     contact_list.push(newContact);
 }
 
-
+ 
 export const render=() => {
     const Allcontact = document.createElement('div')
     Allcontact.id='Allcontact';
@@ -28,7 +29,47 @@ export const render=() => {
         const contactPhon=document.createElement('p');
         contactPhon.textContent=`טלפון: ${person.phon}`;
 
-        contactDiv.append(contactName,contactPhon);
+         const Category = document.createElement('p');
+         Category.textContent=`קטגוריה: ${person.category}`;
+
+
+         const label=document.createElement('label');
+        label.htmlFor=`category-${person.id}`;
+        label.textContent=`בחר קטגוריה : `
+
+        const select= document.createElement('select');
+        select.id=`category-${person.id}`;
+        select.name='categories';
+
+        const option=[
+            {value:"🏠",text:'משפחה'},
+            {value:"❤️",text:'חברים'},
+            {value:"👜",text:'עבודה'},
+        ];
+        option.forEach(element => {
+            const currentOp=document.createElement('option');
+            currentOp.value = element.value;
+            currentOp.textContent=`${element.text}`;
+            select.append(currentOp);
+
+            select.value=person.category
+        });
+    
+        select.addEventListener('change',(ev)=> {
+            person.category=ev.target.value
+            Category.textContent=`קטגוריה: ${person.category}`;
+            // console.log(Allcontact);
+            
+            
+
+        })
+
+   
+                // console.log(Allcontact);
+
+
+        
+        contactDiv.append(contactName,contactPhon,Category,select);
         Allcontact.append(contactDiv);  
           
     }
