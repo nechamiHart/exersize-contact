@@ -1,9 +1,25 @@
 
+import {saveToStorage,loadFromStorage } from "./storage-manager.js"
+
 const contact_list=[ ];
 const el={
     concat:document.querySelector('#contact_list_container')
 }
 
+export const  getContact = () => {
+    const ct=loadFromStorage('MyContact');
+    if(ct)
+        return ct
+    else 
+        return contact_list;
+;
+}
+
+export const setContact = (c) => {
+    const ct = getContact();
+    ct.push(c);
+    saveToStorage('MyContact', ct)
+}
 
 export const addcontact=(name,phon) => {
     const newContact={
@@ -12,13 +28,24 @@ export const addcontact=(name,phon) => {
             id: Date.now(),
             category:"🏠"
         }
-    contact_list.push(newContact);
+    setContact(newContact); 
 }
+// export const addcontact=(name,phon) => {
+//     const newContact={
+//             name:name,
+//             phon:phon,
+//             id: Date.now(),
+//             category:"🏠"
+//         }
+//     contact_list.push(newContact); 
+// }
+
  
 export const render=() => {
     const Allcontact = document.createElement('div')
     Allcontact.id='Allcontact';
-    for (const person of contact_list) {
+    const currentContat=getContact();
+    for (const person of currentContat) {
         const contactDiv = document.createElement('div');
         contactDiv.classList.add('contactDiv');
 
@@ -28,11 +55,11 @@ export const render=() => {
         const contactPhon=document.createElement('p');
         contactPhon.textContent=`טלפון: ${person.phon}`;
 
-         const Category = document.createElement('p');
-         Category.textContent=`קטגוריה: ${person.category}`;
+        const Category = document.createElement('p');
+        Category.textContent=`קטגוריה: ${person.category}`;
 
 
-         const label=document.createElement('label');
+        const label=document.createElement('label');
         label.htmlFor=`category-${person.id}`;
         label.textContent=`בחר קטגוריה : `
 
@@ -56,26 +83,39 @@ export const render=() => {
     
         select.addEventListener('change',(ev)=> {
             person.category=ev.target.value
-            Category.textContent=`קטגוריה: ${person.category}`;
-            // console.log(Allcontact);
-            
-            
+            Category.textContent=`קטגוריה: ${person.category}`; 
 
-        })
+            updateCategory(person.id,person.category);
+        }) 
 
-   
-                // console.log(Allcontact);
-
-
-        
         contactDiv.append(contactName,contactPhon,Category,select);
-        Allcontact.append(contactDiv);  
+        Allcontact.append(contactDiv);          
           
     }
-            console.log(Allcontact);
+        console.log(Allcontact);
 
 
     return Allcontact;
 };
+
+/**
+ * update cattegory by id and category
+ * @param {Date} id 
+ * @param {str} category 
+ */
+const updateCategory = (id,category) =>{
+    const currentContat=getContact();
+   const p = currentContat.find(p => p.id===id);
+   if(p){
+    p.category=category;
+    saveToStorage('MyContact',currentContat)
+   }
+   else {
+        console.error("Contact not found");
+   }
+}
+
+
+
 
 

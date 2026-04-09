@@ -2,7 +2,6 @@
 import{addcontact,render} from "./save-details.js"
 const el= {
     concat:document.querySelector('#contact_list_container'),
-
     form: document.querySelector('form'),
     nameInput: document.querySelector('#name'),
     phonInput: document.querySelector('#phon'),
@@ -16,7 +15,6 @@ el.phonInput.addEventListener('keydown',(ev) => {
          }
 }) 
 el.form.addEventListener('submit',(ev) => {
-
         ev.preventDefault();
 
         const ContactDetails=ev.target;
@@ -28,7 +26,7 @@ el.form.addEventListener('submit',(ev) => {
         name.value='';
         phon.value='';
 
-    const container = document.querySelector('#contact_list_container');
+    const container = el.concat;
     container.innerHTML = ''; 
     container.append(render()); 
 });
