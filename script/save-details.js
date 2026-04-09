@@ -88,6 +88,11 @@ export const render=() => {
             updateCategory(person.id,person.category);
         }) 
 
+        const link= document.createElement('a')
+        link.classList.add('button')
+        link.textContent=`show details`
+        link.href=`contact-detail.html?id=${person.id}` 
+
         contactDiv.append(contactName,contactPhon,Category,select);
         Allcontact.append(contactDiv);          
           
@@ -104,15 +109,24 @@ export const render=() => {
  * @param {str} category 
  */
 const updateCategory = (id,category) =>{
-    const currentContat=getContact();
-   const p = currentContat.find(p => p.id===id);
+    const currentContact=getContact();
+   const p = currentContact.find(p => p.id===id);
    if(p){
     p.category=category;
-    saveToStorage('MyContact',currentContat)
+    saveToStorage('MyContact',currentContact)
    }
    else {
         console.error("Contact not found");
    }
+}
+/**
+ * find person by id
+ * @param {number} id 
+ * @returns 
+ */
+export const findPersonById = (id) => {
+     const currentContact=getContact();
+     return currentContact.find(p => p.id===id)
 }
 
 
