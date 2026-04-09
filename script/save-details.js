@@ -3,7 +3,11 @@ import {saveToStorage,loadFromStorage } from "./storage-manager.js"
 
 const contact_list=[ ];
 const el={
-    concat:document.querySelector('#contact_list_container')
+    concat:document.querySelector('#contact_list_container'),
+    printBtn:document.querySelector('#print-btn'),
+    deleteBtn:document.querySelector('#delet-btn'),
+    closeBtn:document.querySelector('#close-btn'),
+   
 }
 
 export const  getContact = () => {
@@ -128,6 +132,13 @@ export const findPersonById = (id) => {
      const currentContact=getContact();
      return currentContact.find(p => p.id===id)
 }
+
+
+el.printBtn.oclick = () => window.print;
+el.closeBtn.oclick = () => window.close;
+el.deleteBtn.addEventListener('click', () =>{
+  saveToStorage('MyContact',"")
+});
 
 
 
